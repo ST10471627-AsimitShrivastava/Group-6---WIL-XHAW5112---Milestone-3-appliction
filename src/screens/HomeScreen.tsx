@@ -9,7 +9,6 @@ import {
     TouchableOpacity,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 const { width, height } = Dimensions.get('window');
@@ -41,89 +40,84 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                             }}
                             style={styles.heroImage}
                         />
-                        <BlurView intensity={80} style={styles.heroOverlay}>
+                        <LinearGradient
+                            colors={['transparent', 'rgba(102,126,234,0.9)']}
+                            style={styles.heroGradient}
+                        >
                             <Text style={styles.heroTitle}>Empowering the Nation</Text>
-                            <Text style={styles.heroSubtitle}></Text>
-                            <Text style={styles.heroSubtitle}></Text>
-                        </BlurView>
+                            <Text style={styles.heroSubtitle}>Transform Your Future Through Education</Text>
+                        </LinearGradient>
                     </View>
 
                     {/* Logo Container */}
-                    <BlurView intensity={60} style={styles.logoContainer}>
+                    <View style={styles.logoContainer}>
                         <Image
-                            source={{
-                                uri: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=80',
-                            }}
+                            source={require('../images/logo.png')}
                             style={styles.logo}
                         />
-                    </BlurView>
+                    </View>
 
                     {/* Main Content Card */}
-                    <BlurView intensity={40} tint="light" style={styles.mainCard}>
-                        <LinearGradient
-                            colors={['rgba(255,255,255,0.4)', 'rgba(255,255,255,0.1)']}
-                            style={styles.cardGradient}
-                        >
-                            <Text style={styles.title}>Welcome to Excellence</Text>
+                    <View style={styles.mainCard}>
+                        <Text style={styles.title}>Welcome to Excellence</Text>
 
-                            <Text style={styles.description}>
-                                Established in 2022, Empowering the Nation is dedicated to
-                                transforming lives through comprehensive skills training. We
-                                specialize in empowering domestic workers and gardeners in
-                                Johannesburg with marketable skills that open doors to better
-                                opportunities.
-                            </Text>
+                        <Text style={styles.description}>
+                            Established in 2022, Empowering the Nation is dedicated to
+                            transforming lives through comprehensive skills training. We
+                            specialize in empowering domestic workers and gardeners in
+                            Johannesburg with marketable skills that open doors to better
+                            opportunities.
+                        </Text>
 
-                            <View style={styles.statsContainer}>
-                                <View style={styles.statBox}>
-                                    <Text style={styles.statNumber}>500+</Text>
-                                    <Text style={styles.statLabel}>Students Trained</Text>
-                                </View>
-                                <View style={styles.statDivider} />
-                                <View style={styles.statBox}>
-                                    <Text style={styles.statNumber}>7</Text>
-                                    <Text style={styles.statLabel}>Expert Courses</Text>
-                                </View>
-                                <View style={styles.statDivider} />
-                                <View style={styles.statBox}>
-                                    <Text style={styles.statNumber}>95%</Text>
-                                    <Text style={styles.statLabel}>Success Rate</Text>
-                                </View>
+                        <View style={styles.statsContainer}>
+                            <View style={styles.statBox}>
+                                <Text style={styles.statNumber}>500+</Text>
+                                <Text style={styles.statLabel}>Students Trained</Text>
                             </View>
-
-                            <Text style={styles.missionTitle}>Our Mission</Text>
-                            <Text style={styles.missionText}>
-                                To provide transformative learning experiences that enhance
-                                employability, increase earning potential, and create
-                                entrepreneurial opportunities for individuals seeking to improve
-                                their lives through education and skill development.
-                            </Text>
-
-                            <Text style={styles.benefitsTitle}>Why Choose Us?</Text>
-                            <View style={styles.benefitsList}>
-                                <View style={styles.benefitItem}>
-                                    <Text style={styles.benefitIcon}>✓</Text>
-                                    <Text style={styles.benefitText}>Industry-recognized certifications</Text>
-                                </View>
-                                <View style={styles.benefitItem}>
-                                    <Text style={styles.benefitIcon}>✓</Text>
-                                    <Text style={styles.benefitText}>Experienced professional trainers</Text>
-                                </View>
-                                <View style={styles.benefitItem}>
-                                    <Text style={styles.benefitIcon}>✓</Text>
-                                    <Text style={styles.benefitText}>Flexible course schedules</Text>
-                                </View>
-                                <View style={styles.benefitItem}>
-                                    <Text style={styles.benefitIcon}>✓</Text>
-                                    <Text style={styles.benefitText}>Affordable fee structures</Text>
-                                </View>
-                                <View style={styles.benefitItem}>
-                                    <Text style={styles.benefitIcon}>✓</Text>
-                                    <Text style={styles.benefitText}>Hands-on practical training</Text>
-                                </View>
+                            <View style={styles.statDivider} />
+                            <View style={styles.statBox}>
+                                <Text style={styles.statNumber}>7</Text>
+                                <Text style={styles.statLabel}>Expert Courses</Text>
                             </View>
-                        </LinearGradient>
-                    </BlurView>
+                            <View style={styles.statDivider} />
+                            <View style={styles.statBox}>
+                                <Text style={styles.statNumber}>95%</Text>
+                                <Text style={styles.statLabel}>Success Rate</Text>
+                            </View>
+                        </View>
+
+                        <Text style={styles.missionTitle}>Our Mission</Text>
+                        <Text style={styles.missionText}>
+                            To provide transformative learning experiences that enhance
+                            employability, increase earning potential, and create
+                            entrepreneurial opportunities for individuals seeking to improve
+                            their lives through education and skill development.
+                        </Text>
+
+                        <Text style={styles.benefitsTitle}>Why Choose Us?</Text>
+                        <View style={styles.benefitsList}>
+                            <View style={styles.benefitItem}>
+                                <Text style={styles.benefitIcon}>✓</Text>
+                                <Text style={styles.benefitText}>Industry-recognized certifications</Text>
+                            </View>
+                            <View style={styles.benefitItem}>
+                                <Text style={styles.benefitIcon}>✓</Text>
+                                <Text style={styles.benefitText}>Experienced professional trainers</Text>
+                            </View>
+                            <View style={styles.benefitItem}>
+                                <Text style={styles.benefitIcon}>✓</Text>
+                                <Text style={styles.benefitText}>Flexible course schedules</Text>
+                            </View>
+                            <View style={styles.benefitItem}>
+                                <Text style={styles.benefitIcon}>✓</Text>
+                                <Text style={styles.benefitText}>Affordable fee structures</Text>
+                            </View>
+                            <View style={styles.benefitItem}>
+                                <Text style={styles.benefitIcon}>✓</Text>
+                                <Text style={styles.benefitText}>Hands-on practical training</Text>
+                            </View>
+                        </View>
+                    </View>
 
                     {/* Course Selection Cards */}
                     <Text style={styles.sectionTitle}>Explore Our Programs</Text>
@@ -131,7 +125,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                     <TouchableOpacity
                         style={styles.courseButton}
                         onPress={() => navigation.navigate('SixMonthCourses')}
-                        activeOpacity={0.8}
+                        activeOpacity={0.9}
                     >
                         <Image
                             source={{
@@ -139,29 +133,27 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                             }}
                             style={styles.courseButtonImage}
                         />
-                        <BlurView intensity={70} style={styles.courseButtonOverlay}>
-                            <LinearGradient
-                                colors={['rgba(102,126,234,0.8)', 'rgba(118,75,162,0.8)']}
-                                style={styles.courseButtonGradient}
-                            >
-                                <Text style={styles.courseButtonTitle}>Six-Month Courses</Text>
-                                <Text style={styles.courseButtonSubtitle}>
-                                    Comprehensive 12-week programs
-                                </Text>
-                                <Text style={styles.courseButtonDescription}>
-                                    First Aid • Sewing • Landscaping • Life Skills
-                                </Text>
-                                <View style={styles.courseButtonBadge}>
-                                    <Text style={styles.badgeText}>4 Courses Available</Text>
-                                </View>
-                            </LinearGradient>
-                        </BlurView>
+                        <LinearGradient
+                            colors={['rgba(102,126,234,0.85)', 'rgba(118,75,162,0.85)']}
+                            style={styles.courseButtonGradient}
+                        >
+                            <Text style={styles.courseButtonTitle}>Six-Month Courses</Text>
+                            <Text style={styles.courseButtonSubtitle}>
+                                Comprehensive long-term programs
+                            </Text>
+                            <Text style={styles.courseButtonDescription}>
+                                First Aid • Sewing • Landscaping • Life Skills
+                            </Text>
+                            <View style={styles.courseButtonBadge}>
+                                <Text style={styles.badgeText}>4 Courses Available</Text>
+                            </View>
+                        </LinearGradient>
                     </TouchableOpacity>
 
                     <TouchableOpacity
                         style={styles.courseButton}
                         onPress={() => navigation.navigate('SixWeekCourses')}
-                        activeOpacity={0.8}
+                        activeOpacity={0.9}
                     >
                         <Image
                             source={{
@@ -169,23 +161,21 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                             }}
                             style={styles.courseButtonImage}
                         />
-                        <BlurView intensity={70} style={styles.courseButtonOverlay}>
-                            <LinearGradient
-                                colors={['rgba(240,147,251,0.8)', 'rgba(245,87,108,0.8)']}
-                                style={styles.courseButtonGradient}
-                            >
-                                <Text style={styles.courseButtonTitle}>Six-Week Courses</Text>
-                                <Text style={styles.courseButtonSubtitle}>
-                                    Intensive short-term training
-                                </Text>
-                                <Text style={styles.courseButtonDescription}>
-                                    Child Minding • Cooking • Garden Maintenance
-                                </Text>
-                                <View style={styles.courseButtonBadge}>
-                                    <Text style={styles.badgeText}>3 Courses Available</Text>
-                                </View>
-                            </LinearGradient>
-                        </BlurView>
+                        <LinearGradient
+                            colors={['rgba(240,147,251,0.85)', 'rgba(245,87,108,0.85)']}
+                            style={styles.courseButtonGradient}
+                        >
+                            <Text style={styles.courseButtonTitle}>Six-Week Courses</Text>
+                            <Text style={styles.courseButtonSubtitle}>
+                                Intensive short-term training
+                            </Text>
+                            <Text style={styles.courseButtonDescription}>
+                                Child Minding • Cooking • Garden Maintenance
+                            </Text>
+                            <View style={styles.courseButtonBadge}>
+                                <Text style={styles.badgeText}>3 Courses Available</Text>
+                            </View>
+                        </LinearGradient>
                     </TouchableOpacity>
 
                     {/* Bottom Padding */}
@@ -209,138 +199,136 @@ const styles = StyleSheet.create({
     },
     heroSection: {
         width: width,
-        height: height * 0.4,
+        height: height * 0.35,
         position: 'relative',
     },
     heroImage: {
         width: '100%',
         height: '100%',
     },
-    heroOverlay: {
+    heroGradient: {
         position: 'absolute',
         bottom: 0,
         left: 0,
         right: 0,
-        padding: 30,
-        backgroundColor: 'rgba(0,0,0,0.3)',
+        padding: 24,
+        justifyContent: 'flex-end',
     },
     heroTitle: {
-        fontSize: 36,
-        fontWeight: 'bold',
+        fontSize: 32,
+        fontWeight: '800',
         color: 'white',
         marginBottom: 8,
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 0, height: 2 },
-        textShadowRadius: 4,
-    },
-    heroSubtitle: {
-        fontSize: 18,
-        color: 'white',
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 0, height: 1 },
-        textShadowRadius: 3,
-    },
-    logoContainer: {
-        width: 180,
-        height: 180,
-        borderRadius: 90,
-        alignSelf: 'center',
-        marginTop: -90,
-        backgroundColor: 'rgba(255,255,255,0.2)',
-        padding: 10,
-        borderWidth: 5,
-        borderColor: 'rgba(255,255,255,0.3)',
-        overflow: 'hidden',
-    },
-    logo: {
-        width: '100%',
-        height: '100%',
-        borderRadius: 80,
-    },
-    mainCard: {
-        marginHorizontal: 20,
-        marginTop: 30,
-        borderRadius: 30,
-        overflow: 'hidden',
-        backgroundColor: 'rgba(255,255,255,0.1)',
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.2)',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.3,
-        shadowRadius: 20,
-        elevation: 10,
-    },
-    cardGradient: {
-        padding: 25,
-    },
-    title: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        color: 'white',
-        marginBottom: 20,
-        textAlign: 'center',
         textShadowColor: 'rgba(0, 0, 0, 0.3)',
         textShadowOffset: { width: 0, height: 2 },
         textShadowRadius: 4,
     },
-    description: {
+    heroSubtitle: {
         fontSize: 16,
         color: 'white',
-        lineHeight: 26,
-        marginBottom: 25,
+        textShadowColor: 'rgba(0, 0, 0, 0.3)',
+        textShadowOffset: { width: 0, height: 1 },
+        textShadowRadius: 3,
+    },
+    logoContainer: {
+        width: 160,
+        height: 160,
+        borderRadius: 80,
+        alignSelf: 'center',
+        marginTop: -80,
+        backgroundColor: '#fff',
+        padding: 8,
+        borderWidth: 4,
+        borderColor: 'rgba(255,255,255,0.5)',
+        overflow: 'hidden',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+        elevation: 8,
+    },
+    logo: {
+        width: '100%',
+        height: '100%',
+        borderRadius: 72,
+    },
+    mainCard: {
+        marginHorizontal: 20,
+        marginTop: 24,
+        borderRadius: 24,
+        padding: 24,
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.1,
+        shadowRadius: 12,
+        elevation: 5,
+    },
+    title: {
+        fontSize: 28,
+        fontWeight: '800',
+        color: '#2d3748',
+        marginBottom: 16,
+        textAlign: 'center',
+    },
+    description: {
+        fontSize: 15,
+        color: '#4a5568',
+        lineHeight: 24,
+        marginBottom: 24,
         textAlign: 'center',
     },
     statsContainer: {
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        marginBottom: 30,
+        marginBottom: 24,
         paddingVertical: 20,
-        backgroundColor: 'rgba(255,255,255,0.15)',
-        borderRadius: 20,
+        backgroundColor: '#f7fafc',
+        borderRadius: 16,
     },
     statBox: {
         alignItems: 'center',
         flex: 1,
     },
     statNumber: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        color: 'white',
-        marginBottom: 5,
+        fontSize: 28,
+        fontWeight: '800',
+        color: '#667eea',
+        marginBottom: 4,
     },
     statLabel: {
         fontSize: 12,
-        color: 'rgba(255,255,255,0.9)',
+        color: '#718096',
         textAlign: 'center',
+        fontWeight: '600',
     },
     statDivider: {
         width: 1,
         height: 40,
-        backgroundColor: 'rgba(255,255,255,0.3)',
+        backgroundColor: '#e2e8f0',
     },
     missionTitle: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: 'white',
-        marginBottom: 15,
-        marginTop: 10,
+        fontSize: 22,
+        fontWeight: '700',
+        color: '#2d3748',
+        marginBottom: 12,
+        marginTop: 8,
     },
     missionText: {
-        fontSize: 15,
-        color: 'rgba(255,255,255,0.95)',
-        lineHeight: 24,
-        marginBottom: 25,
+        fontSize: 14,
+        color: '#4a5568',
+        lineHeight: 22,
+        marginBottom: 24,
     },
     benefitsTitle: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: 'white',
-        marginBottom: 15,
+        fontSize: 22,
+        fontWeight: '700',
+        color: '#2d3748',
+        marginBottom: 16,
     },
     benefitsList: {
-        marginBottom: 10,
+        marginBottom: 8,
     },
     benefitItem: {
         flexDirection: 'row',
@@ -348,86 +336,83 @@ const styles = StyleSheet.create({
         marginBottom: 12,
     },
     benefitIcon: {
-        fontSize: 20,
-        color: '#4ade80',
+        fontSize: 18,
+        color: '#48bb78',
         marginRight: 12,
         fontWeight: 'bold',
     },
     benefitText: {
-        fontSize: 15,
-        color: 'white',
+        fontSize: 14,
+        color: '#4a5568',
         flex: 1,
     },
     sectionTitle: {
-        fontSize: 28,
-        fontWeight: 'bold',
+        fontSize: 26,
+        fontWeight: '800',
         color: 'white',
         textAlign: 'center',
-        marginTop: 40,
-        marginBottom: 25,
-        textShadowColor: 'rgba(0, 0, 0, 0.3)',
+        marginTop: 32,
+        marginBottom: 20,
+        textShadowColor: 'rgba(0, 0, 0, 0.2)',
         textShadowOffset: { width: 0, height: 2 },
         textShadowRadius: 4,
     },
     courseButton: {
         marginHorizontal: 20,
         marginBottom: 20,
-        borderRadius: 25,
+        borderRadius: 20,
         overflow: 'hidden',
-        height: 280,
+        height: 260,
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.3,
-        shadowRadius: 15,
-        elevation: 10,
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.2,
+        shadowRadius: 12,
+        elevation: 8,
     },
     courseButtonImage: {
         width: '100%',
         height: '100%',
         position: 'absolute',
     },
-    courseButtonOverlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.2)',
-    },
     courseButtonGradient: {
         flex: 1,
-        padding: 25,
+        padding: 24,
         justifyContent: 'center',
     },
     courseButtonTitle: {
-        fontSize: 28,
-        fontWeight: 'bold',
+        fontSize: 26,
+        fontWeight: '800',
         color: 'white',
         marginBottom: 8,
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
+        textShadowColor: 'rgba(0, 0, 0, 0.3)',
         textShadowOffset: { width: 0, height: 2 },
         textShadowRadius: 4,
     },
     courseButtonSubtitle: {
-        fontSize: 16,
+        fontSize: 15,
         color: 'rgba(255,255,255,0.95)',
         marginBottom: 12,
+        fontWeight: '600',
     },
     courseButtonDescription: {
-        fontSize: 14,
+        fontSize: 13,
         color: 'rgba(255,255,255,0.9)',
-        marginBottom: 15,
+        marginBottom: 16,
         lineHeight: 20,
     },
     courseButtonBadge: {
         alignSelf: 'flex-start',
-        backgroundColor: 'rgba(255,255,255,0.3)',
-        paddingHorizontal: 15,
+        backgroundColor: 'rgba(255,255,255,0.25)',
+        paddingHorizontal: 16,
         paddingVertical: 8,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.4)',
+        borderColor: 'rgba(255,255,255,0.3)',
     },
     badgeText: {
         color: 'white',
-        fontSize: 13,
-        fontWeight: '600',
+        fontSize: 12,
+        fontWeight: '700',
     },
     bottomPadding: {
         height: 20,

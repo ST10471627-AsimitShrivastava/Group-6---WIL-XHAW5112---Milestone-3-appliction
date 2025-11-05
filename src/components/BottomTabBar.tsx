@@ -1,7 +1,6 @@
 import React from "react";
 import { View, TouchableOpacity, StyleSheet, Dimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { BlurView } from "expo-blur";
 import { Ionicons } from "@expo/vector-icons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 
@@ -10,7 +9,10 @@ const { width } = Dimensions.get("window");
 const BottomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, navigation }) => {
     return (
         <View style={styles.outerContainer}>
-            <BlurView intensity={80} tint="dark" style={styles.container}>
+            <LinearGradient
+                colors={['rgba(255, 255, 255, 0.95)', 'rgba(255, 255, 255, 0.98)']}
+                style={styles.container}
+            >
                 <View style={styles.tabContainer}>
                     {state.routes.map((route, index) => {
                         const { options } = descriptors[route.key];
@@ -72,13 +74,13 @@ const BottomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, navigat
                                         <Ionicons name={iconName} size={24} color="#fff" />
                                     </LinearGradient>
                                 ) : (
-                                    <Ionicons name={iconName} size={24} color="rgba(255,255,255,0.6)" />
+                                    <Ionicons name={iconName} size={24} color="#999" />
                                 )}
                             </TouchableOpacity>
                         );
                     })}
                 </View>
-            </BlurView>
+            </LinearGradient>
         </View>
     );
 };
@@ -87,38 +89,40 @@ const styles = StyleSheet.create({
     outerContainer: {
         position: "absolute",
         bottom: 20,
-        width: width * 0.85,
+        width: width * 0.9,
         alignSelf: "center",
-        borderRadius: 50,
+        borderRadius: 25,
         overflow: "hidden",
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
+        elevation: 8,
     },
     container: {
-        borderRadius: 50,
+        borderRadius: 25,
         overflow: "hidden",
     },
     tabContainer: {
         flexDirection: "row",
         justifyContent: "space-around",
         alignItems: "center",
-        paddingVertical: 14,
+        paddingVertical: 12,
     },
     tabItem: {
         alignItems: "center",
         justifyContent: "center",
     },
     activeIconWrapper: {
-        width: 46,
-        height: 46,
-        borderRadius: 23,
+        width: 50,
+        height: 50,
+        borderRadius: 25,
         alignItems: "center",
         justifyContent: "center",
-        shadowColor: "#fff",
-        shadowOpacity: 0.3,
+        shadowColor: "#000",
+        shadowOpacity: 0.2,
         shadowRadius: 8,
+        elevation: 5,
     },
 });
 

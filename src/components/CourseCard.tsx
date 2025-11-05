@@ -7,7 +7,6 @@ import {
     TouchableOpacity,
     Animated
 } from 'react-native';
-import { BlurView } from 'expo-blur';
 import { Course } from '../types/CourseTypes';
 
 interface CourseCardProps {
@@ -40,29 +39,28 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onPress }) => {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={1}
+                style={styles.card}
             >
-                <BlurView intensity={20} tint="light" style={styles.glassContainer}>
-                    <View style={styles.imageContainer}>
-                        <Image
-                            source={{ uri: course.imageUrl }}
-                            style={styles.courseImage}
-                            resizeMode="cover"
-                        />
-                        <View style={styles.imageOverlay} />
-                    </View>
-                    <View style={styles.courseInfo}>
-                        <Text style={styles.courseTitle}>{course.name}</Text>
-                        <Text style={styles.courseDetails}>
-                            {course.duration} | R{course.fee}
-                        </Text>
-                        <Text
-                            style={styles.coursePurpose}
-                            numberOfLines={2}
-                        >
-                            {course.purpose}
-                        </Text>
-                    </View>
-                </BlurView>
+                <View style={styles.imageContainer}>
+                    <Image
+                        source={{ uri: course.imageUrl }}
+                        style={styles.courseImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.imageGradient} />
+                </View>
+                <View style={styles.courseInfo}>
+                    <Text style={styles.courseTitle} numberOfLines={1}>{course.name}</Text>
+                    <Text style={styles.courseDetails}>
+                        {course.duration} • R{course.fee}
+                    </Text>
+                    <Text
+                        style={styles.coursePurpose}
+                        numberOfLines={2}
+                    >
+                        {course.purpose}
+                    </Text>
+                </View>
             </TouchableOpacity>
         </Animated.View>
     );
@@ -70,65 +68,59 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onPress }) => {
 
 const styles = StyleSheet.create({
     cardContainer: {
-        marginBottom: 15,
-        borderRadius: 15,
+        marginBottom: 16,
+        borderRadius: 16,
         overflow: 'hidden',
+        backgroundColor: '#fff',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
+        shadowOpacity: 0.1,
         shadowRadius: 8,
         elevation: 5,
     },
-    glassContainer: {
+    card: {
         flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.15)',
-        borderRadius: 15,
-        padding: 10,
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.25)',
+        overflow: 'hidden',
     },
     imageContainer: {
         position: 'relative',
-        width: 100,
-        height: 100,
-        borderRadius: 10,
-        marginRight: 15,
-        overflow: 'hidden',
+        width: 110,
+        height: 110,
     },
     courseImage: {
         width: '100%',
         height: '100%',
-        borderRadius: 10,
     },
-    imageOverlay: {
-        ...StyleSheet.absoluteFillObject,
+    imageGradient: {
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: '50%',
         backgroundColor: 'rgba(0,0,0,0.1)',
-        borderRadius: 10,
     },
     courseInfo: {
         flex: 1,
+        padding: 14,
         justifyContent: 'center',
+        backgroundColor: '#fff',
     },
     courseTitle: {
         fontSize: 18,
-        fontWeight: 'bold',
-        color: 'white',
-        marginBottom: 5,
-        textShadowColor: 'rgba(0, 0, 0, 0.3)',
-        textShadowOffset: { width: 0, height: 1 },
-        textShadowRadius: 3,
+        fontWeight: '700',
+        color: '#2d3748',
+        marginBottom: 6,
     },
     courseDetails: {
         fontSize: 14,
-        color: 'rgba(255,255,255,0.95)',
-        marginBottom: 5,
+        color: '#718096',
+        marginBottom: 6,
         fontWeight: '600',
     },
     coursePurpose: {
-        fontSize: 12,
-        color: 'rgba(255,255,255,0.85)',
-        lineHeight: 16,
+        fontSize: 13,
+        color: '#a0aec0',
+        lineHeight: 18,
     },
 });
 

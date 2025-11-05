@@ -1,13 +1,11 @@
 import React from 'react';
-import { ViewStyle, StyleSheet, Dimensions } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { ViewStyle, StyleSheet, Dimensions, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 interface GlassContainerProps {
     children: React.ReactNode;
     style?: ViewStyle;
-    gradient?: [string, string, ...string[]]; // fixed type
-    intensity?: number;
+    gradient?: [string, string, ...string[]];
 }
 
 const { width } = Dimensions.get('window');
@@ -16,19 +14,15 @@ const GlassContainer: React.FC<GlassContainerProps> = ({
     children,
     style,
     gradient = ['#6a11cb', '#2575fc'],
-    intensity = 50,
 }) => {
     return (
         <LinearGradient
             colors={gradient}
             style={styles.container}
         >
-            <BlurView
-                intensity={intensity}
-                style={[styles.glassContainer, style]}
-            >
+            <View style={[styles.glassContainer, style]}>
                 {children}
-            </BlurView>
+            </View>
         </LinearGradient>
     );
 };
@@ -41,14 +35,16 @@ const styles = StyleSheet.create({
     },
     glassContainer: {
         width: width * 0.9,
-        borderRadius: 20,
-        padding: 20,
+        borderRadius: 24,
+        padding: 24,
         alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: 'rgba(255,255,255,0.15)',
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.2)',
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
+        shadowOffset: { width: 0, height: 8 },
         shadowOpacity: 0.1,
-        shadowRadius: 10,
+        shadowRadius: 12,
         elevation: 5,
     },
 });
