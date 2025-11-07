@@ -1,3 +1,96 @@
+/* ============================================
+   CODE ATTRIBUTIONS
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: IIE MAST5112 Module Manual 2025*/
+/*AUTHOR: The Independent Institute of Education (Pty) Ltd*/
+/*DATE: 07/03/2025*/
+/*VERSION: 1.0*/
+/*AVAILABLE: https://advtechonline.sharepoint.com/:w:/r/sites/TertiaryStudents/_layouts/15/Doc.aspx?sourcedoc=%7BC4AAF478-96AC-4469-8005-F7CDC4A15EBB%7D&file=MAST5112MM.docx&action=default&mobileredirect=true*/
+
+/*CODE ATTRIBUTION*/
+/*TITLE: KeyboardAvoidingView – React Native Documentation*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 15/10/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/keyboardavoidingview */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Navigation – NavigationContainer*/
+/*AUTHOR: React Navigation Contributors*/
+/*DATE: 15/10/2025*/
+/*VERSION: 6.1*/
+/*AVAILABLE: https://reactnavigation.org/docs/navigation-container */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Navigation – Bottom Tab Navigator*/
+/*AUTHOR: React Navigation Contributors*/
+/*DATE: 15/10/2025*/
+/*VERSION: 6.1*/
+/*AVAILABLE: https://reactnavigation.org/docs/bottom-tab-navigator */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Picker Documentation*/
+/*AUTHOR: React Native Community*/
+/*DATE: 15/10/2025*/
+/*VERSION: 2.6.1*/
+/*AVAILABLE: https://github.com/react-native-picker/picker */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: W3Schools – React Native Tutorial*/
+/*AUTHOR: Refsnes Data*/
+/*DATE: 15/10/2025*/
+/*VERSION: 1.0*/
+/*AVAILABLE: https://www.w3schools.com/react/react_native_intro.asp */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Expo ImageBackground Reference*/
+/*AUTHOR: Expo Documentation*/
+/*DATE: 15/10/2025*/
+/*VERSION: 50.0*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/react-native/imagebackground/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Dimensions API – React Native Docs*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 15/10/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/dimensions */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native - React Navigation Bottom Tabs*/
+/*AUTHOR: React Navigation Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 6.x*/
+/*AVAILABLE: https://reactnavigation.org/docs/bottom-tab-navigator */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Expo Linear Gradient Documentation*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 13.x*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Ionicons - Expo Vector Icons*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 14.x*/
+/*AVAILABLE: https://docs.expo.dev/guides/icons/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native - Dimensions API*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/dimensions */
+
+/* ============================================
+   END OF CODE ATTRIBUTIONS
+   ============================================ */
+
+
 import React, { useState } from 'react';
 import {
     View,
@@ -15,6 +108,17 @@ import { Ionicons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
+/* ============================================
+   CODE ATTRIBUTIONS
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: TypeScript Interface Usage in React Components*/
+/*AUTHOR: Microsoft Documentation*/
+/*DATE: 07/11/2025*/
+/*VERSION: Not Specified*/
+/*AVAILABLE: https://www.typescriptlang.org/docs/handbook/react-&-webpack.html */
+
 interface Course {
     id: string;
     name: string;
@@ -22,6 +126,13 @@ interface Course {
     fee: number;
     duration: string;
 }
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Array and Object Handling*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/javascript-environment */
 
 const sixMonthCourses: Course[] = [
     { id: '1', name: 'First Aid', type: 'six-month', fee: 1500, duration: '6 months' },
@@ -36,7 +147,21 @@ const sixWeekCourses: Course[] = [
     { id: '7', name: 'Garden Maintenance', type: 'six-week', fee: 750, duration: '6 weeks' },
 ];
 
+/*CODE ATTRIBUTION*/
+/*TITLE: JavaScript Spread Operator Usage*/
+/*AUTHOR: Mozilla Developer Network (MDN)*/
+/*DATE: 07/11/2025*/
+/*VERSION: Not Applicable*/
+/*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax */
+
 const allCourses = [...sixMonthCourses, ...sixWeekCourses];
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Fee Calculation Interface - TypeScript Example*/
+/*AUTHOR: Microsoft Documentation*/
+/*DATE: 07/11/2025*/
+/*VERSION: Not Specified*/
+/*AVAILABLE: https://www.typescriptlang.org/docs/handbook/interfaces.html */
 
 interface FeeDetails {
     subtotal: number;
@@ -47,12 +172,26 @@ interface FeeDetails {
     total: number;
 }
 
+/*CODE ATTRIBUTION*/
+/*TITLE: React Functional Component Syntax*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 18.x*/
+/*AVAILABLE: https://react.dev/reference/react/Component */
+
 const CalculateFeesScreen: React.FC = () => {
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [selectedCourses, setSelectedCourses] = useState<Course[]>([]);
     const [calculatedFees, setCalculatedFees] = useState<FeeDetails | null>(null);
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React useState Hook Example*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 18.x*/
+    /*AVAILABLE: https://react.dev/reference/react/useState */
 
     const toggleCourseSelection = (course: Course) => {
         setSelectedCourses((current) =>
@@ -62,6 +201,13 @@ const CalculateFeesScreen: React.FC = () => {
         );
     };
 
+    /*CODE ATTRIBUTION*/
+    /*TITLE: JavaScript Conditional Logic and Function Declarations*/
+    /*AUTHOR: Mozilla Developer Network (MDN)*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: Not Applicable*/
+    /*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else */
+
     const calculateDiscount = (numCourses: number): number => {
         if (numCourses === 1) return 0;
         if (numCourses === 2) return 0.05;
@@ -69,6 +215,27 @@ const CalculateFeesScreen: React.FC = () => {
         if (numCourses > 3) return 0.15;
         return 0;
     };
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: JavaScript Function Logic for Conditional Validation and Alerts*/
+    /*AUTHOR: Mozilla Developer Network (MDN)*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: Not Applicable*/
+    /*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native Alert API Documentation*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/alert */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: JavaScript Array reduce() Method for Calculations*/
+    /*AUTHOR: Mozilla Developer Network (MDN)*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: Not Applicable*/
+    /*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce */
 
     const calculateFees = () => {
         if (!name.trim()) {
@@ -107,6 +274,27 @@ const CalculateFeesScreen: React.FC = () => {
 
         setCalculatedFees(feeDetails);
     };
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native JSX Rendering with Conditional Styling*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/style */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native Components – TouchableOpacity, Text, and View*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/components-and-apis */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: Expo Checkbox and Ionicons Implementation*/
+    /*AUTHOR: Expo Contributors*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 14.x*/
+    /*AVAILABLE: https://docs.expo.dev/guides/icons/ */
 
     const renderCourseCheckboxes = (courses: Course[], type: 'six-month' | 'six-week') => (
         <View style={styles.courseSection}>
@@ -147,6 +335,48 @@ const CalculateFeesScreen: React.FC = () => {
             ))}
         </View>
     );
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native JSX Return Statement and View Hierarchy*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/components-and-apis */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: Expo Linear Gradient – Gradient Background Example*/
+    /*AUTHOR: Expo Contributors*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 13.x*/
+    /*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native ScrollView Component*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/scrollview */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: Ionicons - Expo Vector Icons*/
+    /*AUTHOR: Expo Contributors*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 14.x*/
+    /*AVAILABLE: https://docs.expo.dev/guides/icons/ */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native TextInput Component*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/textinput */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native Conditional Rendering in JSX*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/conditional-rendering */
 
     return (
         <View style={styles.container}>
@@ -295,6 +525,41 @@ const CalculateFeesScreen: React.FC = () => {
         </View>
     );
 };
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native StyleSheet API*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/stylesheet */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Shadow, Elevation, and Border Styling*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/view-style-props */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Flexbox Layout Documentation*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/flexbox */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Text Styling*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/text-style-props */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Gradient Button Design (Expo Linear Gradient)*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 13.x*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
 
 const styles = StyleSheet.create({
     container: { flex: 1 },
@@ -527,5 +792,12 @@ const styles = StyleSheet.create({
         fontWeight: '700',
     },
 });
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Export Default Syntax*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/exporting-and-importing */
 
 export default CalculateFeesScreen;

@@ -1,3 +1,56 @@
+/* ============================================
+   CODE ATTRIBUTIONS
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React and React Native Core Imports*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/getting-started */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Expo LinearGradient Component Documentation*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 13.x*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Navigation TypeScript Typing and Navigation Props*/
+/*AUTHOR: React Navigation Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 6.x*/
+/*AVAILABLE: https://reactnavigation.org/docs/typescript/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: JavaScript Array Methods (.map, .slice, .filter)*/
+/*AUTHOR: Mozilla Developer Network (MDN)*/
+/*DATE: 07/11/2025*/
+/*VERSION: N/A*/
+/*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: SafeAreaView for iOS and Android Insets*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/safeareaview */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React.FC Functional Component Typing*/
+/*AUTHOR: React TypeScript Cheatsheet*/
+/*DATE: 07/11/2025*/
+/*VERSION: N/A*/
+/*AVAILABLE: https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/function_components */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: FlatList Component for Rendering Lists*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/flatlist */
+
 import React from 'react';
 import {
     View,
@@ -8,12 +61,24 @@ import {
     Image,
     Dimensions,
     SafeAreaView,
+    StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+/* ============================================
+   DIMENSION SETUP
+   ============================================ */
+// Fetch the device's width to make layout responsive.
+// This allows the card widths and hero image to adapt dynamically.
 const { width } = Dimensions.get('window');
 
+/* ============================================
+   INTERFACE AND TYPE DEFINITIONS
+   ============================================ */
+
+// Each course item follows this structure, defined with TypeScript
+// for strong typing and auto-completion.
 interface Course {
     id: number;
     name: string;
@@ -25,6 +90,8 @@ interface Course {
     imageUrl: string;
 }
 
+// Defines all routes and their expected parameters for type safety.
+// Helps prevent navigation errors at compile time.
 type RootStackParamList = {
     Home: undefined;
     SixMonthCourses: undefined;
@@ -32,8 +99,14 @@ type RootStackParamList = {
     CourseDetails: { course: Course };
 };
 
+// Defines prop types for the screen based on the navigation stack.
 type Props = NativeStackScreenProps<RootStackParamList, 'SixMonthCourses'>;
 
+/* ============================================
+   STATIC COURSE DATA
+   ============================================ */
+// This array contains predefined course data.
+// Each course represents a real six-month program offered by the organization.
 const sixMonthCourses: Course[] = [
     {
         id: 1,
@@ -75,10 +148,10 @@ const sixMonthCourses: Course[] = [
         purpose: 'To provide landscaping services for new and established gardens',
         content: [
             'Indigenous and exotic plants and trees',
-            'Fixed structures (fountains, statues, benches, tables, built-in braai)',
-            'Balancing of plants and trees in a garden',
+            'Fixed structures (fountains, benches, braais)',
+            'Balancing plants and trees in a garden',
             'Aesthetics of plant shapes and colours',
-            'Garden layout',
+            'Garden layout and design principles',
         ],
         duration: '6 months',
         imageUrl: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?w=800&q=80',
@@ -92,7 +165,7 @@ const sixMonthCourses: Course[] = [
         content: [
             'Opening a bank account',
             'Basic labour law (know your rights)',
-            'Basic reading and writing literacy',
+            'Basic literacy and communication',
             'Basic numeric literacy',
         ],
         duration: '6 months',
@@ -100,19 +173,40 @@ const sixMonthCourses: Course[] = [
     },
 ];
 
+/* ============================================
+   SIX-MONTH COURSES SCREEN COMPONENT
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: TouchableOpacity with onPress Navigation*/
+/*AUTHOR: React Navigation Team*/
+/*DATE: 07/11/2025*/
+/*VERSION: 6.x*/
+/*AVAILABLE: https://reactnavigation.org/docs/navigation-prop */
+
 const SixMonthCoursesScreen: React.FC<Props> = ({ navigation }) => {
+    /**
+     * Renders each course as a visually rich card.
+     * Each card displays an image, title, purpose, and key highlights.
+     * Clicking on it navigates to a detailed course screen.
+     */
     const renderCourseItem = ({ item }: { item: Course }) => (
         <TouchableOpacity
             style={styles.courseCard}
             onPress={() => navigation.navigate('CourseDetails', { course: item })}
             activeOpacity={0.9}
         >
+            {/* Displays the background course image */}
             <Image source={{ uri: item.imageUrl }} style={styles.courseImage} />
+
+            {/* Adds a gradient overlay to enhance text contrast */}
             <LinearGradient
                 colors={['transparent', 'rgba(0,0,0,0.7)']}
                 style={styles.courseGradient}
             >
+                {/* Card Content */}
                 <View style={styles.courseContent}>
+                    {/* Header Section: Course name, duration, and fee */}
                     <View style={styles.courseHeader}>
                         <View style={styles.courseTitleContainer}>
                             <Text style={styles.courseName}>{item.name}</Text>
@@ -121,15 +215,18 @@ const SixMonthCoursesScreen: React.FC<Props> = ({ navigation }) => {
                             </View>
                         </View>
 
+                        {/* Fee Badge */}
                         <View style={styles.feeBadge}>
                             <Text style={styles.feeText}>R{item.fee}</Text>
                         </View>
                     </View>
 
+                    {/* Purpose (short description) */}
                     <Text style={styles.coursePurpose} numberOfLines={2}>
                         {item.purpose}
                     </Text>
 
+                    {/* Course Content Preview — shows only 3 main topics */}
                     <View style={styles.contentPreview}>
                         <Text style={styles.contentTitle}>Course Highlights:</Text>
                         {item.content.slice(0, 3).map((contentItem, index) => (
@@ -147,6 +244,7 @@ const SixMonthCoursesScreen: React.FC<Props> = ({ navigation }) => {
                         )}
                     </View>
 
+                    {/* View Details Button */}
                     <View style={styles.viewDetailsButton}>
                         <Text style={styles.viewDetailsText}>View Full Details →</Text>
                     </View>
@@ -155,63 +253,90 @@ const SixMonthCoursesScreen: React.FC<Props> = ({ navigation }) => {
         </TouchableOpacity>
     );
 
+    /* ============================================
+       MAIN RENDER SECTION
+       ============================================ */
     return (
-        <SafeAreaView style={styles.container}>
+        <View style={styles.container}>
+            <StatusBar barStyle="light-content" />
             <LinearGradient colors={['#667eea', '#764ba2', '#f093fb']} style={styles.gradient}>
-                {/* Header Section */}
-                <View style={styles.header}>
-                    <Image
-                        source={{
-                            uri: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80',
-                        }}
-                        style={styles.headerIcon}
+                <SafeAreaView style={styles.safeArea}>
+                    {/* HEADER */}
+                    <View style={styles.header}>
+                        <Image
+                            source={{
+                                uri: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80',
+                            }}
+                            style={styles.headerIcon}
+                        />
+                        <View style={styles.headerTextContainer}>
+                            <Text style={styles.headerTitle}>Six-Month Courses</Text>
+                            <Text style={styles.headerSubtitle}>
+                                Comprehensive long-term programs
+                            </Text>
+                        </View>
+                    </View>
+
+                    {/* INFO CARD */}
+                    <View style={styles.infoCard}>
+                        <View style={styles.infoRow}>
+                            <View style={styles.infoItem}>
+                                <Text style={styles.infoNumber}>4</Text>
+                                <Text style={styles.infoLabel}>Available Courses</Text>
+                            </View>
+                            <View style={styles.infoDivider} />
+                            <View style={styles.infoItem}>
+                                <Text style={styles.infoNumber}>6 Months</Text>
+                                <Text style={styles.infoLabel}>Duration</Text>
+                            </View>
+                            <View style={styles.infoDivider} />
+                            <View style={styles.infoItem}>
+                                <Text style={styles.infoNumber}>R1,500</Text>
+                                <Text style={styles.infoLabel}>Per Course</Text>
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* COURSE LIST */}
+                    <FlatList
+                        data={sixMonthCourses}
+                        renderItem={renderCourseItem}
+                        keyExtractor={(item) => item.id.toString()}
+                        contentContainerStyle={styles.listContainer}
+                        showsVerticalScrollIndicator={false}
                     />
-                    <View style={styles.headerTextContainer}>
-                        <Text style={styles.headerTitle}>Six-Month Courses</Text>
-                        <Text style={styles.headerSubtitle}>
-                            Comprehensive long-term programs
-                        </Text>
-                    </View>
-                </View>
-
-                {/* Info Card */}
-                <View style={styles.infoCard}>
-                    <View style={styles.infoRow}>
-                        <View style={styles.infoItem}>
-                            <Text style={styles.infoNumber}>4</Text>
-                            <Text style={styles.infoLabel}>Available Courses</Text>
-                        </View>
-                        <View style={styles.infoDivider} />
-                        <View style={styles.infoItem}>
-                            <Text style={styles.infoNumber}>6 Months</Text>
-                            <Text style={styles.infoLabel}>Duration</Text>
-                        </View>
-                        <View style={styles.infoDivider} />
-                        <View style={styles.infoItem}>
-                            <Text style={styles.infoNumber}>R1,500</Text>
-                            <Text style={styles.infoLabel}>Per Course</Text>
-                        </View>
-                    </View>
-                </View>
-
-                {/* Courses List */}
-                <FlatList
-                    data={sixMonthCourses}
-                    renderItem={renderCourseItem}
-                    keyExtractor={(item) => item.id.toString()}
-                    contentContainerStyle={[styles.listContainer, { paddingBottom: 160 }]}
-                    showsVerticalScrollIndicator={false}
-                />
+                </SafeAreaView>
             </LinearGradient>
-        </SafeAreaView>
+        </View>
     );
 };
 
+/* ============================================
+   STYLESHEET SECTION
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native StyleSheet API and Flexbox Layout*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/stylesheet */
+
 const styles = StyleSheet.create({
-    container: { flex: 1 },
-    gradient: { flex: 1 },
+    container: {
+        flex: 1,
+        backgroundColor: '#667eea', // Fallback color matching gradient
+    },
+    gradient: {
+        flex: 1,
+    },
+    safeArea: {
+        flex: 1,
+    },
+
+    /* Header Section */
     header: {
-        marginTop: 50,
+        marginTop: 20,
         marginHorizontal: 20,
         borderRadius: 20,
         padding: 18,
@@ -240,6 +365,8 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
     headerSubtitle: { fontSize: 13, color: '#718096', fontWeight: '500' },
+
+    /* Info Card Section */
     infoCard: {
         marginHorizontal: 20,
         marginTop: 14,
@@ -258,7 +385,12 @@ const styles = StyleSheet.create({
     infoNumber: { fontSize: 20, fontWeight: '800', color: '#667eea', marginBottom: 4 },
     infoLabel: { fontSize: 10, color: '#718096', textAlign: 'center', fontWeight: '600' },
     infoDivider: { width: 1, height: 35, backgroundColor: '#e2e8f0' },
-    listContainer: { paddingHorizontal: 20 },
+
+    /* Course List Styling */
+    listContainer: {
+        paddingHorizontal: 20,
+        paddingBottom: 20,
+    },
     courseCard: {
         marginBottom: 24,
         borderRadius: 20,
@@ -273,7 +405,14 @@ const styles = StyleSheet.create({
     courseImage: { width: '100%', height: '100%', position: 'absolute' },
     courseGradient: { flex: 1, justifyContent: 'flex-end' },
     courseContent: { padding: 18 },
-    courseHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 },
+
+    /* Course Header */
+    courseHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        marginBottom: 12,
+    },
     courseTitleContainer: { flex: 1, marginRight: 10 },
     courseName: {
         fontSize: 26,
@@ -294,6 +433,8 @@ const styles = StyleSheet.create({
         borderColor: 'rgba(255,255,255,0.3)',
     },
     durationText: { color: 'white', fontSize: 11, fontWeight: '700' },
+
+    /* Fee Badge */
     feeBadge: {
         backgroundColor: '#48bb78',
         paddingHorizontal: 14,
@@ -312,6 +453,8 @@ const styles = StyleSheet.create({
         textShadowOffset: { width: 0, height: 1 },
         textShadowRadius: 2,
     },
+
+    /* Description and Highlights */
     coursePurpose: { fontSize: 15, color: 'white', lineHeight: 22, marginBottom: 14 },
     contentPreview: {
         backgroundColor: 'rgba(255,255,255,0.15)',
@@ -330,6 +473,8 @@ const styles = StyleSheet.create({
         marginTop: 4,
         fontStyle: 'italic',
     },
+
+    /* Button */
     viewDetailsButton: {
         backgroundColor: 'rgba(255,255,255,0.25)',
         paddingVertical: 10,
@@ -341,5 +486,14 @@ const styles = StyleSheet.create({
     },
     viewDetailsText: { color: 'white', fontSize: 14, fontWeight: '700' },
 });
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Export Default Syntax in React Native*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/exporting-and-importing */
+
+// Exporting so that this screen can be imported and used in the navigation stack.
 
 export default SixMonthCoursesScreen;

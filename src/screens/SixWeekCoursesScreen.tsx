@@ -1,3 +1,49 @@
+/* ============================================
+   CODE ATTRIBUTIONS
+   ============================================ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Core Components Documentation*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/getting-started */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Expo LinearGradient Component*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 13.x*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: FlatList Component for Efficient List Rendering*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/flatlist */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: React Navigation Stack and TypeScript Typing*/
+/*AUTHOR: React Navigation Team*/
+/*DATE: 07/11/2025*/
+/*VERSION: 6.x*/
+/*AVAILABLE: https://reactnavigation.org/docs/typescript/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Array.slice() and Array.map() Methods*/
+/*AUTHOR: Mozilla Developer Network (MDN)*/
+/*DATE: 07/11/2025*/
+/*VERSION: N/A*/
+/*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Exporting Components in React*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/exporting-and-importing */
+
 import React from 'react';
 import {
     View,
@@ -11,7 +57,20 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+/* ============================================
+   DEVICE DIMENSIONS
+   ============================================ */
+// Here, we dynamically extract the device's screen width.
+// This ensures that layout elements scale proportionally across devices,
+// maintaining a consistent and responsive visual structure.
 const { width } = Dimensions.get('window');
+
+/* ============================================
+   TYPE DEFINITIONS
+   ============================================ */
+// This section defines our TypeScript interface and navigation props.
+// The Course interface describes what data each course object contains.
+// Using TypeScript here prevents bugs and enforces structure in the dataset.
 
 interface Course {
     id: number;
@@ -32,6 +91,14 @@ type RootStackParamList = {
 };
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SixWeekCourses'>;
+
+/* ============================================
+   COURSE DATA
+   ============================================ */
+// These are the predefined "six-week" course options offered.
+// Each entry includes details such as the course name, type, fee, purpose,
+// content overview, and hero image.
+// The data simulates what would typically be fetched from an API or database.
 
 const sixWeekCourses: Course[] = [
     {
@@ -70,7 +137,8 @@ const sixWeekCourses: Course[] = [
         name: 'Garden Maintenance',
         type: 'six-week',
         fee: 750,
-        purpose: 'To provide basic knowledge of watering, pruning and planting in a domestic garden',
+        purpose:
+            'To provide basic knowledge of watering, pruning and planting in a domestic garden',
         content: [
             'Water restrictions and the watering requirements of indigenous and exotic plants',
             'Pruning and propagation of plants',
@@ -81,19 +149,37 @@ const sixWeekCourses: Course[] = [
     },
 ];
 
+/* ============================================
+   COMPONENT: SixWeekCoursesScreen
+   ============================================ */
+// This is the main functional component responsible for displaying all
+// the six-week courses in a visually rich and accessible layout.
+// It uses a FlatList for efficient rendering, meaning only visible items
+// are drawn on the screen to improve performance on mobile devices.
+
 const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
+    /**
+     * This function defines how each course card is rendered.
+     * Each card displays an image, title, course duration, fee, and highlights.
+     * The TouchableOpacity allows interaction—when tapped,
+     * the user is navigated to a detailed view of the selected course.
+     */
     const renderCourseItem = ({ item }: { item: Course }) => (
         <TouchableOpacity
             style={styles.courseCard}
             onPress={() => navigation.navigate('CourseDetails', { course: item })}
             activeOpacity={0.9}
         >
+            {/* Background Image */}
             <Image source={{ uri: item.imageUrl }} style={styles.courseImage} />
+
+            {/* Gradient Overlay for text readability */}
             <LinearGradient
                 colors={['transparent', 'rgba(0,0,0,0.7)']}
                 style={styles.courseGradient}
             >
                 <View style={styles.courseContent}>
+                    {/* Header Section — Title, Duration, and Fee */}
                     <View style={styles.courseHeader}>
                         <View style={styles.courseTitleContainer}>
                             <Text style={styles.courseName}>{item.name}</Text>
@@ -102,15 +188,18 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
                             </View>
                         </View>
 
+                        {/* Fee Badge visually emphasizes course cost */}
                         <View style={styles.feeBadge}>
                             <Text style={styles.feeText}>R{item.fee}</Text>
                         </View>
                     </View>
 
+                    {/* Course Purpose (short paragraph) */}
                     <Text style={styles.coursePurpose} numberOfLines={2}>
                         {item.purpose}
                     </Text>
 
+                    {/* Course Content Highlights — only top 3 shown */}
                     <View style={styles.contentPreview}>
                         <Text style={styles.contentTitle}>Course Highlights:</Text>
                         {item.content.slice(0, 3).map((contentItem, index) => (
@@ -128,6 +217,7 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
                         )}
                     </View>
 
+                    {/* Call to Action: "View Details" */}
                     <View style={styles.viewDetailsButton}>
                         <Text style={styles.viewDetailsText}>View Full Details →</Text>
                     </View>
@@ -136,13 +226,16 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
         </TouchableOpacity>
     );
 
+    /* ============================================
+       MAIN RENDER SECTION
+       ============================================ */
     return (
         <View style={styles.container}>
             <LinearGradient
                 colors={['#f093fb', '#f5576c', '#4facfe']}
                 style={styles.gradient}
             >
-                {/* Header Section */}
+                {/* HEADER SECTION */}
                 <View style={styles.header}>
                     <Image
                         source={{
@@ -158,7 +251,7 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
                     </View>
                 </View>
 
-                {/* Info Card */}
+                {/* INFORMATION CARD SECTION */}
                 <View style={styles.infoCard}>
                     <View style={styles.infoRow}>
                         <View style={styles.infoItem}>
@@ -178,7 +271,7 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
                     </View>
                 </View>
 
-                {/* Courses List */}
+                {/* COURSE LIST — RENDERED USING FLATLIST */}
                 <FlatList
                     data={sixWeekCourses}
                     renderItem={renderCourseItem}
@@ -191,13 +284,18 @@ const SixWeekCoursesScreen: React.FC<Props> = ({ navigation }) => {
     );
 };
 
+/* ============================================
+   STYLESHEET SECTION
+   ============================================ */
+// The styles below define the overall look and feel of the screen.
+// They make use of React Native's Flexbox system for responsive layout,
+// shadows for depth, and gradients for modern design aesthetics.
+
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
-    gradient: {
-        flex: 1,
-    },
+    container: { flex: 1 },
+    gradient: { flex: 1 },
+
+    /* Header Section */
     header: {
         marginTop: 50,
         marginHorizontal: 20,
@@ -220,20 +318,16 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: '#e2e8f0',
     },
-    headerTextContainer: {
-        flex: 1,
-    },
+    headerTextContainer: { flex: 1 },
     headerTitle: {
         fontSize: 24,
         fontWeight: '800',
         color: '#2d3748',
         marginBottom: 4,
     },
-    headerSubtitle: {
-        fontSize: 13,
-        color: '#718096',
-        fontWeight: '500',
-    },
+    headerSubtitle: { fontSize: 13, color: '#718096', fontWeight: '500' },
+
+    /* Information Card */
     infoCard: {
         marginHorizontal: 20,
         marginTop: 14,
@@ -247,36 +341,14 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         elevation: 5,
     },
-    infoRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        alignItems: 'center',
-    },
-    infoItem: {
-        alignItems: 'center',
-        flex: 1,
-    },
-    infoNumber: {
-        fontSize: 20,
-        fontWeight: '800',
-        color: '#f093fb',
-        marginBottom: 4,
-    },
-    infoLabel: {
-        fontSize: 10,
-        color: '#718096',
-        textAlign: 'center',
-        fontWeight: '600',
-    },
-    infoDivider: {
-        width: 1,
-        height: 35,
-        backgroundColor: '#e2e8f0',
-    },
-    listContainer: {
-        paddingHorizontal: 20,
-        paddingBottom: 100,
-    },
+    infoRow: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
+    infoItem: { alignItems: 'center', flex: 1 },
+    infoNumber: { fontSize: 20, fontWeight: '800', color: '#f093fb', marginBottom: 4 },
+    infoLabel: { fontSize: 10, color: '#718096', textAlign: 'center', fontWeight: '600' },
+    infoDivider: { width: 1, height: 35, backgroundColor: '#e2e8f0' },
+
+    /* List Layout */
+    listContainer: { paddingHorizontal: 20, paddingBottom: 100 },
     courseCard: {
         marginBottom: 24,
         borderRadius: 20,
@@ -288,28 +360,18 @@ const styles = StyleSheet.create({
         shadowRadius: 10,
         elevation: 8,
     },
-    courseImage: {
-        width: '100%',
-        height: '100%',
-        position: 'absolute',
-    },
-    courseGradient: {
-        flex: 1,
-        justifyContent: 'flex-end',
-    },
-    courseContent: {
-        padding: 18,
-    },
+    courseImage: { width: '100%', height: '100%', position: 'absolute' },
+    courseGradient: { flex: 1, justifyContent: 'flex-end' },
+    courseContent: { padding: 18 },
+
+    /* Course Header Styling */
     courseHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
         marginBottom: 12,
     },
-    courseTitleContainer: {
-        flex: 1,
-        marginRight: 10,
-    },
+    courseTitleContainer: { flex: 1, marginRight: 10 },
     courseName: {
         fontSize: 26,
         fontWeight: '800',
@@ -328,11 +390,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.3)',
     },
-    durationText: {
-        color: 'white',
-        fontSize: 11,
-        fontWeight: '700',
-    },
+    durationText: { color: 'white', fontSize: 11, fontWeight: '700' },
+
+    /* Fee Badge */
     feeBadge: {
         backgroundColor: '#f6ad55',
         paddingHorizontal: 14,
@@ -351,41 +411,19 @@ const styles = StyleSheet.create({
         textShadowOffset: { width: 0, height: 1 },
         textShadowRadius: 2,
     },
-    coursePurpose: {
-        fontSize: 15,
-        color: 'white',
-        lineHeight: 22,
-        marginBottom: 14,
-    },
+
+    /* Course Description */
+    coursePurpose: { fontSize: 15, color: 'white', lineHeight: 22, marginBottom: 14 },
     contentPreview: {
         backgroundColor: 'rgba(255,255,255,0.15)',
         borderRadius: 14,
         padding: 14,
         marginBottom: 14,
     },
-    contentTitle: {
-        fontSize: 13,
-        fontWeight: '700',
-        color: 'white',
-        marginBottom: 8,
-    },
-    contentItem: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        marginBottom: 5,
-    },
-    contentBullet: {
-        color: '#f6ad55',
-        fontSize: 14,
-        marginRight: 8,
-        marginTop: 2,
-    },
-    contentText: {
-        color: 'rgba(255,255,255,0.95)',
-        fontSize: 12,
-        flex: 1,
-        lineHeight: 16,
-    },
+    contentTitle: { fontSize: 13, fontWeight: '700', color: 'white', marginBottom: 8 },
+    contentItem: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 5 },
+    contentBullet: { color: '#f6ad55', fontSize: 14, marginRight: 8, marginTop: 2 },
+    contentText: { color: 'rgba(255,255,255,0.95)', fontSize: 12, flex: 1, lineHeight: 16 },
     moreContent: {
         color: '#f6ad55',
         fontSize: 11,
@@ -393,6 +431,8 @@ const styles = StyleSheet.create({
         marginTop: 4,
         fontStyle: 'italic',
     },
+
+    /* View Details Button */
     viewDetailsButton: {
         backgroundColor: 'rgba(255,255,255,0.25)',
         paddingVertical: 10,
@@ -402,11 +442,14 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.3)',
     },
-    viewDetailsText: {
-        color: 'white',
-        fontSize: 14,
-        fontWeight: '700',
-    },
+    viewDetailsText: { color: 'white', fontSize: 14, fontWeight: '700' },
 });
 
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Export Default*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*AVAILABLE: https://reactnative.dev/docs/exporting-and-importing */
+
+// Export allows this screen to be accessed from other parts of the app.
 export default SixWeekCoursesScreen;

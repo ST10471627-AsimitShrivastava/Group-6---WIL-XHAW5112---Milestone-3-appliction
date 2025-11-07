@@ -1,3 +1,25 @@
+/*CODE ATTRIBUTION*/
+/*TITLE: React and React Native Core Imports*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/getting-started */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Expo LinearGradient for UI Design*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 13.x*/
+/*AVAILABLE: https://docs.expo.dev/versions/latest/sdk/linear-gradient/ */
+
+/*CODE ATTRIBUTION*/
+/*TITLE: Ionicons - Expo Vector Icons*/
+/*AUTHOR: Expo Contributors*/
+/*DATE: 07/11/2025*/
+/*VERSION: 14.x*/
+/*AVAILABLE: https://docs.expo.dev/guides/icons/ */
+
+// Importing React core and necessary React Native components for UI rendering
 import React from 'react';
 import {
     View,
@@ -9,11 +31,22 @@ import {
     Alert,
     ScrollView,
 } from 'react-native';
+
+// Importing Expo LinearGradient for gradient backgrounds and Ionicons for icons
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
+// Extract screen width to ensure responsive design
 const { width } = Dimensions.get('window');
 
+/*CODE ATTRIBUTION*/
+/*TITLE: TypeScript Interface for Data Modelling*/
+/*AUTHOR: Microsoft*/
+/*DATE: 07/11/2025*/
+/*VERSION: 5.x*/
+/*AVAILABLE: https://www.typescriptlang.org/docs/handbook/interfaces.html */
+
+// Define the structure for each training venue
 interface Venue {
     name: string;
     address: string;
@@ -25,6 +58,14 @@ interface Venue {
     };
 }
 
+/*CODE ATTRIBUTION*/
+/*TITLE: Array of Objects for Static Data Representation*/
+/*AUTHOR: Mozilla Developer Network (MDN)*/
+/*DATE: 07/11/2025*/
+/*VERSION: Not Applicable*/
+/*AVAILABLE: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array */
+
+// Array containing all training venues with contact details and GPS coordinates
 const venues: Venue[] = [
     {
         name: 'Braamfontein Campus',
@@ -49,21 +90,48 @@ const venues: Venue[] = [
     },
 ];
 
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Linking API (Phone, Email, and Maps)*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/linking */
+
+// Functional component for displaying contact information of Empowering the Nation venues
 const ContactDetailsScreen: React.FC = () => {
+
+    // Opens Google Maps using venue coordinates
     const openMaps = (venue: Venue) => {
         const { latitude, longitude } = venue.coordinates;
         const url = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
         Linking.openURL(url).catch(() => Alert.alert('Error', 'Unable to open Maps.'));
     };
 
+    // Opens the phone dialer using venue's phone number
     const openDialer = (phone: string) => {
         Linking.openURL(`tel:${phone}`).catch(() => Alert.alert('Error', 'Unable to open dialer.'));
     };
 
+    // Opens the email app with venue’s email prefilled
     const sendEmail = (email: string) => {
         Linking.openURL(`mailto:${email}`).catch(() => Alert.alert('Error', 'Unable to open email app.'));
     };
 
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native JSX Return and LinearGradient Layout*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/components-and-apis */
+
+    /*CODE ATTRIBUTION*/
+    /*TITLE: React Native ScrollView and TouchableOpacity Usage*/
+    /*AUTHOR: Meta Platforms, Inc.*/
+    /*DATE: 07/11/2025*/
+    /*VERSION: 0.76*/
+    /*AVAILABLE: https://reactnative.dev/docs/touchableopacity */
+
+    // Main render section displaying UI components
     return (
         <View style={styles.container}>
             <LinearGradient
@@ -74,14 +142,17 @@ const ContactDetailsScreen: React.FC = () => {
                     contentContainerStyle={styles.scrollContainer}
                     showsVerticalScrollIndicator={false}
                 >
+                    {/* Header section with title and subtitle */}
                     <View style={styles.headerContainer}>
                         <Ionicons name="location" size={36} color="#667eea" />
                         <Text style={styles.headerTitle}>Our Locations</Text>
                         <Text style={styles.headerSubtitle}>Visit us at any of our campuses</Text>
                     </View>
 
+                    {/* Map through each venue and render contact details */}
                     {venues.map((venue, index) => (
                         <View key={index} style={styles.venueCard}>
+                            {/* Venue header with icon and name */}
                             <View style={styles.venueHeader}>
                                 <View style={styles.iconCircle}>
                                     <Ionicons name="business" size={22} color="#667eea" />
@@ -89,6 +160,7 @@ const ContactDetailsScreen: React.FC = () => {
                                 <Text style={styles.venueName}>{venue.name}</Text>
                             </View>
 
+                            {/* Section for address, phone, and email */}
                             <View style={styles.contactSection}>
                                 <TouchableOpacity
                                     style={styles.contactRow}
@@ -142,6 +214,7 @@ const ContactDetailsScreen: React.FC = () => {
                                 </TouchableOpacity>
                             </View>
 
+                            {/* Button that opens Google Maps directions */}
                             <TouchableOpacity
                                 style={styles.mapButton}
                                 onPress={() => openMaps(venue)}
@@ -160,6 +233,7 @@ const ContactDetailsScreen: React.FC = () => {
                         </View>
                     ))}
 
+                    {/* Office hours card section */}
                     <View style={styles.infoCard}>
                         <Ionicons name="time-outline" size={28} color="#667eea" />
                         <Text style={styles.infoTitle}>Office Hours</Text>
@@ -173,6 +247,14 @@ const ContactDetailsScreen: React.FC = () => {
     );
 };
 
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native StyleSheet and Flexbox Layout*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/stylesheet */
+
+// All UI styling for ContactDetailsScreen component
 const styles = StyleSheet.create({
     container: { flex: 1 },
     gradientBackground: { flex: 1 },
@@ -319,4 +401,12 @@ const styles = StyleSheet.create({
     },
 });
 
+/*CODE ATTRIBUTION*/
+/*TITLE: React Native Export Default Syntax*/
+/*AUTHOR: Meta Platforms, Inc.*/
+/*DATE: 07/11/2025*/
+/*VERSION: 0.76*/
+/*AVAILABLE: https://reactnative.dev/docs/exporting-and-importing */
+
+// Exports the ContactDetailsScreen component as the default export for use in navigation
 export default ContactDetailsScreen;
